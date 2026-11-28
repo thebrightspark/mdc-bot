@@ -179,16 +179,16 @@ class ForumFormsExtension : BaseExtension("forum-forms") {
 	): TextChannelThread =
 		channel.startPublicThread(modal.name.value!!) {
 			message {
-				content = Translations.ForumForms.Command.CreateJobPost.threadMessage.translateNamed(
-					"user-mention" to user.mention,
-					"user-name" to user.username,
-					"name" to modal.name.value,
-					"work-type" to jobData.workType.joinReadableNames(),
-					"mc-version" to modal.mcVersion.value,
-					"mod-loader" to jobData.modLoader.joinReadableNames(),
-					"pay-type" to jobData.payType.joinReadableNames(),
-					"ai-usage" to modal.aiUsage.value,
-					"details" to modal.details.value
+				content = Translations.ForumForms.Command.CreateJobPost.threadMessage.translate(
+					user.mention,
+					user.username,
+					modal.name.value,
+					jobData.workType.joinReadableNames(),
+					modal.mcVersion.value,
+					jobData.modLoader.joinReadableNames(),
+					jobData.payType.joinReadableNames(),
+					modal.aiUsage.value,
+					modal.details.value
 				)
 				images?.forEach { addFile(it.first, ChannelProvider { it.second }) }
 			}

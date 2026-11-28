@@ -15,11 +15,11 @@ kotlin {
 }
 
 repositories {
-    mavenCentral()
-    maven {
-        name = "Sonatype Snapshots"
-        url = uri("https://oss.sonatype.org/content/repositories/snapshots")
-    }
+	mavenCentral()
+	maven {
+		name = "Sonatype Snapshots"
+		url = uri("https://oss.sonatype.org/content/repositories/snapshots")
+	}
 	maven {
 		name = "SparkConfig"
 		url = uri("https://gitlab.com/api/v4/projects/77382141/packages/maven")

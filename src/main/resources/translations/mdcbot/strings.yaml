@@ -166,16 +166,16 @@ forum-forms:
           label: Images
           desc: "[Optional] Images to accompany your job post"
       thread-message: |
-        **Author:** {$user-mention} (`{$user-name}`)
-        **Name:** {$name}
-        **Work Required:** {$work-type}
-        **MC Version:** {$mc-version}
-        **Mod Loader:** {$mod-loader}
-        **Pay Type:** {$pay-type}
-        **AI Usage:** {$ai-usage}
+        **Author:** {0} (`{1}`)
+        **Name:** {2}
+        **Work Required:** {3}
+        **MC Version:** {4}
+        **Mod Loader:** {5}
+        **Pay Type:** {6}
+        **AI Usage:** {7}
         
         **Details**:
-        {$details}
+        {8}
       management-message:
         content: "Author thread management:"
         lock-button: Lock thread
