@@ -36,7 +36,10 @@ open class PropertyType<T> private constructor(
 	private class ListPropertyType<T : Any>(name: String, singularPropType: PropertyType<T?>) : PropertyType<List<T>>(
 		name = name,
 		deserialiser = { v ->
-			v?.run { split(LIST_DELIMITERS).mapNotNull { singularPropType.deserialiser(it) } } ?: emptyList()
+			if (v.isNullOrEmpty())
+				emptyList()
+			else
+				v.split(LIST_DELIMITERS).mapNotNull { singularPropType.deserialiser(it) }
 		},
 		serialiser = { v -> v.joinToString(",") { it.toString() } }
 	)

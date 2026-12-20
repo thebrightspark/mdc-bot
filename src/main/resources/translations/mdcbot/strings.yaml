@@ -8,8 +8,16 @@ config:
       response:
         success: "**Value:** {0}\n**Raw:** {1}"
     set:
-      desc: Sets {0}
-      select: "Please select an option:"
+      single:
+        desc: Sets {0}
+      list:
+        desc: Modifies {0}
+        add:
+          name: add
+          desc: Adds an entry to {0}
+        remove:
+          name: remove
+          desc: Removes an entry from {0}
       category-dev:
         arg:
           category:
@@ -31,10 +39,16 @@ config:
             name: moderator-role
             desc: The moderator role
       auto-publish:
-        arg:
-          channels:
-            name: auto-publish-channels
-            desc: The channels to automatically publish any messages sent in
+        add:
+          arg:
+            channel:
+              name: channel
+              desc: The channel to automatically publish any messages sent in
+        remove:
+          arg:
+            channel:
+              name: channel
+              desc: The channel to remove from automatically publishing messages
 
 dev:
   command:
@@ -51,7 +65,7 @@ dev:
           name: name
           desc: The new channel name
       response:
-        success: New dev channel {0} create, owned by {1}
+        success: New dev channel {0} created, owned by {1}
         exists: A channel already exists for {0} -> {1}
     rename:
       name: rename
