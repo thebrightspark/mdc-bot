@@ -21,6 +21,11 @@ suspend fun main() {
 			defaultScope.limitToGuild(Config.guildId) // Just in-case I miss any
 		}
 		extensions {
+			sentry {
+				enableIfDSN(Config.Sentry.dsn)
+				environment = if (Config.Sentry.dev) "dev" else "production"
+			}
+			add(::AutoPublishExtension)
 			add(::ConfigurationExtension)
 			add(::DeleteSusFilesExtension)
 			add(::DevChannelExtension)

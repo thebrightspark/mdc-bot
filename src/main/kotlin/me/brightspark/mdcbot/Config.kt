@@ -22,6 +22,15 @@ object Config {
 	var token: String = ""
 
 	@Category
+	object Sentry {
+		@Config(comment = "Sentry DSN")
+		var dsn: String = ""
+
+		@Config(comment = "If running in development")
+		var dev: Boolean = false
+	}
+
+	@Category
 	object JobForumTagIds {
 		@Config
 		var forge: Long = 0
