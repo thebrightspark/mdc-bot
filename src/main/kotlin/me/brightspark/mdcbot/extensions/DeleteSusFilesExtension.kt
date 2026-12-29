@@ -18,6 +18,7 @@ import i18n.Translations
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import kotlinx.datetime.toDateTimePeriod
+import me.brightspark.mdcbot.service.LoggingService
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
 
@@ -37,7 +38,7 @@ class DeleteSusFilesExtension : BaseExtension("delete-sus-files") {
 		jarFileAllow.entries.removeAll { it.value.expiry > timeNow }
 	}
 
-	private fun isUserJarFileAllowedAndRemove(user: User?, channelId: Snowflake): Boolean =
+	private fun handleJarFileAllowed(user: User?, channelId: Snowflake): Boolean =
 		user != null && jarFileAllow.remove(JarFileAllowKey(user.id, channelId))
 			?.takeIf { it.expiry > Clock.System.now().epochSeconds } != null
 
@@ -57,7 +58,7 @@ class DeleteSusFilesExtension : BaseExtension("delete-sus-files") {
 				val message = event.message
 				val author = message.author
 
-				if (isUserJarFileAllowedAndRemove(author, message.channelId))
+				if (handleJarFileAllowed(author, message.channelId))
 					return@action // Allow user to post
 
 				message.delete("Message contained JAR file attachments")
@@ -68,6 +69,14 @@ class DeleteSusFilesExtension : BaseExtension("delete-sus-files") {
 						content = Translations.SusFile.channelMessage.translate(user.mention)
 					}
 				}
+
+				val files = message.attachments.filter(::isJarAttachment).joinToString { "`${it.filename}`" }
+				LoggingService.log(
+					"""
+					Deleted message containing JAR file(s) $files from ${message.channel.mention} sent by ${author?.mention}.
+                    If you need to allow them to send a JAR file, use `/allow-jar` in the channel.
+					""".trimIndent()
+				)
 			}
 		}
 
